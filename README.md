@@ -2,6 +2,7 @@ This is implementations of qmix and mappo for the overcooked ai game environment
 Qmix was implemented for the fun of it.
 
 ![Overcooked AI gameplay](full.png)
+The goal is to move 3 onions to the cooking pot, wait untill they are done cooking, plate the soup, and deliver the soup as fast as possible.
 
 A conda environment can be installed from the environment.yml file
 
