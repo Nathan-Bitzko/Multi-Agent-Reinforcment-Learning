@@ -1,0 +1,24 @@
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:174: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed a `seed` instead of using `Env.seed` for resetting the environment random number generator.[0m
+  logger.warn(
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:187: UserWarning: [33mWARN: Future gym versions will require that `Env.reset` can be passed `options` to allow the environment initialisation to be passed additional information.[0m
+  logger.warn(
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:195: UserWarning: [33mWARN: The result returned by `env.reset()` was not a tuple of the form `(obs, info)`, where `obs` is a observation and `info` is a dictionary containing additional information. Actual type: `<class 'dict'>`[0m
+  logger.warn(
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:219: DeprecationWarning: [33mWARN: Core environment is written in old step API which returns one bool instead of two. It is recommended to rewrite the environment with new step API. [0m
+  logger.deprecation(
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:225: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  if not isinstance(done, (bool, np.bool8)):
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:137: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'dict'>[0m
+  logger.warn(
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\spaces\box.py:227: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  logger.warn("Casting input x to numpy array.")
+C:\Users\natha\miniconda3\envs\RL3_5\lib\site-packages\gym\utils\passive_env_checker.py:165: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+Traceback (most recent call last):
+  File "C:\Users\natha\Desktop\omscs\7642RLDMSummer2025nbitzko3\project_3\train.py", line 58, in <module>
+    agent.train_loop()
+  File "C:\Users\natha\Desktop\omscs\7642RLDMSummer2025nbitzko3\project_3\mappo.py", line 359, in train_loop
+    self.collect_roll()
+  File "C:\Users\natha\Desktop\omscs\7642RLDMSummer2025nbitzko3\project_3\mappo.py", line 215, in collect_roll
+    rewardsMod += (torch.tensor(info["shaped_r_by_agent"]) + torch.tensor(info["sparse_r_by_agent"])) * max(0.05, 1 * (1 - (self.step / self.num_steps)))
+RuntimeError: result type Float can't be cast to the desired output type Long
