@@ -9,10 +9,8 @@ import random
 import matplotlib.pyplot as plt
 from collections import deque
 import random
-# forgot this was a thing in my TD3 implementation. would have made copying states easier
 from copy import deepcopy
 
-# talked to chat gpt after this implementation https://chatgpt.com/share/687db24f-a8c8-8011-b79f-2ed3a9b40207
 # based off this paper https://arxiv.org/abs/1803.11485
 
 class Agent(nn.Module):
@@ -39,7 +37,7 @@ class HyperNet(nn.Module):
 
 	def forward(self, state):
 		x = self.lay1(state)
-		return x
+		return torch.abs(x)
 	
 class Mixing(nn.Module):
 	def __init__(self, state=192, num_agents=2, hidden_dim=32):
@@ -226,6 +224,8 @@ class QMIX:
 	def update_qmix(self):
 		batch = random.sample(self.buff, self.batch_size)
 
+		# Not an efficent implementation. should be batched and is recomputing a lot of stuff. 
+		# Good enough for initial testing but needs to be fixed before serious use
 		Q_tot = torch.zeros(size=(self.batch_size, batch[0]["obs"].shape[0]))
 		for j in range(len(batch)):
 			ep = batch[j]
@@ -247,6 +247,8 @@ class QMIX:
 		self.min_q.append(Q_tot.min())
 		self.max_q.append(Q_tot.max())
 
+		# Not an efficent implementation. should be batched and is recomputing a lot of stuff. 
+		# Good enough for initial testing but needs to be fixed before serious use
 		y_tot = torch.zeros(size=(self.batch_size, batch[0]["obs"].shape[0]))
 		Q_tot_targ = torch.zeros(size=(self.batch_size, batch[0]["obs"].shape[0]))
 		with torch.no_grad():
@@ -275,6 +277,7 @@ class QMIX:
 		self.opt1.zero_grad()
 		self.opt2.zero_grad()
 		loss = F.mse_loss(Q_tot, y_tot)
+		loss.backward()
 		self.opt1.step()
 		self.opt2.step()
 

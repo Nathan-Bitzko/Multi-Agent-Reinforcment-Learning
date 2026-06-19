@@ -17,12 +17,14 @@ import sys
 
 
 ## Swap between the 3 layouts here:
-# layout = "cramped_room"
-layout = "coordination_ring"
+layout = "cramped_room"
+# layout = "coordination_ring"
 # layout = "counter_circuit_o_1order"
 
-folder = "coordination_ring_base"
-name = "coordination_ring_base_model.pkl"
+folder = "cramped_room_base"
+name = "cramped_room_base_model.pkl"
+# folder = "coordination_ring_base"
+# name = "coordination_ring_base_model.pkl"
 
 reward_shaping = {
     "PLACEMENT_IN_POT_REW": 3,
@@ -30,8 +32,6 @@ reward_shaping = {
     "SOUP_PICKUP_REWARD": 5
 }
 
-# Length of Episodes.  Do not modify for your submission!
-# Modification will result in a grading penalty!
 horizon = 400
 
 # Build the environment.  Do not modify!
@@ -39,11 +39,18 @@ mdp = OvercookedGridworld.from_layout_name(layout, rew_shaping_params=reward_sha
 base_env = OvercookedEnv.from_mdp(mdp, horizon=horizon, info_level=0)
 env = gym.make("Overcooked-v0", base_env=base_env, featurize_fn=base_env.featurize_state_mdp)
 
-params = {
-    "folder": "coordination_ring_base",
-    "name": "coordination_ring_base",
+# params = {
+#     "folder": "coordination_ring_base",
+#     "name": "coordination_ring_base",
+#     "args": {},
+#     "env": "coordination_ring"
+# }
+
+params ={
+    "folder": "cramped_room_base",
+    "name": "cramped_room_base",
     "args": {},
-    "env": "coordination_ring"
+    "env": "cramped_room"
 }
 
 agent = MAPPO(env, **params["args"])
@@ -57,4 +64,4 @@ for i in range(100):
     total += r
     results.append(r)
 print(str(results))
-print(f"avg reward over 100 {total / 100}")
+print(f"avg soups delivered over 100 runs {total / 100}")

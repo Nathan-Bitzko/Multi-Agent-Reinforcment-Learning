@@ -21,15 +21,6 @@
 	# 		hidden = hidden * (1 - done[i])
 	# 	return acts, hidden
 
-# my implemetation of this was a mess. i actually implemented 3 times making it 
-# pregrssivly easier to read and debug before i got it working with out issue.
-# ended up having a lot of conversations with ai trying to debug and fix things though.
-# https://chatgpt.com/share/687db090-5e14-8011-8883-324f29cce839
-# https://chatgpt.com/share/687db135-a6c0-8011-b140-a5ab04bd2ab0
-# https://chatgpt.com/share/687db16c-0ff8-8011-808d-11098084f535
-# https://chatgpt.com/share/687db185-e330-8011-a417-d48040546dea
-# https://chatgpt.com/share/687db1a1-1a10-8011-947c-e7f8d5d4b394
-
 # based on this paper https://arxiv.org/abs/2103.01955
 
 import numpy as np
