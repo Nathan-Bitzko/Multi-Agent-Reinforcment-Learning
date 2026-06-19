@@ -1,25 +1,4 @@
-	# def roll(self, sequence, hidden_state):
-	# 	probs = torch.tensor(sequence.shape[0], 6)
-	# 	for i in range(sequence.shape[0]):
-	# 		prob, hidden_state = self.forward(s)
 
-	# def roll(self, state, done):
-	# 	hidden = torch.zeros(size=(self.num_layers, 1, self.hidden_dim))
-	# 	vals = torch.zeros(size=(state.shape[0], state.shape[1], 1))
-	# 	for i in range(state.shape[1]):
-	# 		temp, hidden = self.forward(torch.unsqueeze(state[:,i,:], dim=1), hidden)
-	# 		vals[:,i,:] = torch.squeeze(temp, dim=1)
-	# 		hidden = hidden * (1 - done[i])
-	# 	return vals, hidden
-
-	# def roll(self, state, done):
-	# 	hidden = torch.zeros(size=(self.num_layers, 1, self.hidden_dim))
-	# 	acts = torch.zeros(size=(state.shape[0], state.shape[1], 6))
-	# 	for i in range(state.shape[1]):
-	# 		temp, hidden = self.forward(torch.unsqueeze(state[:,i,:], dim=1), hidden)
-	# 		acts[:,i,:] = torch.squeeze(temp, dim=1)
-	# 		hidden = hidden * (1 - done[i])
-	# 	return acts, hidden
 
 # based on this paper https://arxiv.org/abs/2103.01955
 

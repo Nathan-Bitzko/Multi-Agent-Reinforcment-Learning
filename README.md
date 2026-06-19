@@ -1,5 +1,4 @@
-This is implementations of qmix and mappo for the overcooked ai game environment. A multi agent reinforcemnt learning problem. All experiments were run using mappo.
-Qmix was implemented for the fun of it.
+This is implementations of qmix and mappo for the overcooked ai game environment. A multi agent reinforcemnt learning problem. All experiments were run using mappo. MAPPO was chosen as the focus as it tends to work well as a baseline for cooperative MARL.
 
 ![Overcooked AI gameplay](full.png)
 The goal is to move 3 onions to the cooking pot, wait untill they are done cooking, plate the soup, and deliver the soup as fast as possible.
