@@ -1,3 +1,7 @@
+This is implementations of qmix and mappo for the overcooked ai game environment. All experiments were run using mappo.
+Qmix was implemented for the fun of it.
+
+
 A conda environment can be installed from the environment.yml file
 
 All files and folder in this repository must be in you current working directory for them to working
