@@ -1,6 +1,7 @@
-This is implementations of qmix and mappo for the overcooked ai game environment. All experiments were run using mappo.
+This is implementations of qmix and mappo for the overcooked ai game environment. A multi agent reinforcemnt learning problem. All experiments were run using mappo.
 Qmix was implemented for the fun of it.
 
+![Overcooked AI gameplay](images/full.png)
 
 A conda environment can be installed from the environment.yml file
 
